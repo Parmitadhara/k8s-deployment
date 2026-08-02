@@ -33,5 +33,9 @@ jobs:
           username: ec2-user
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            kubectl set image deployment/podinfo podinfod=${{ secrets.DOCKER_USERNAME }}/podinfo:${{ github.sha }}
+            # Create deployment if it doesn't exist yet
+            kubectl create deployment podinfo --image=${{ secrets.DOCKER_USERNAME }}/podinfo:${{ github.sha }} --dry-run=client -o yaml | kubectl apply -f -
+            
+            # Rollout the latest build
+            kubectl set image deployment/podinfo podinfo=${{ secrets.DOCKER_USERNAME }}/podinfo:${{ github.sha }}
             kubectl rollout status deployment/podinfo
