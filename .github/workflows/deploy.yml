@@ -30,8 +30,8 @@ jobs:
         uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.MASTER_EC2_HOST }}
-          username: ec2-user
+          username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            kubectl set image deployment/podinfo podinfo=${{ secrets.DOCKER_USERNAME }}/podinfo:${{ github.sha }}
+            kubectl set image deployment/podinfo podinfod=${{ secrets.DOCKER_USERNAME }}/podinfo:${{ github.sha }}
             kubectl rollout status deployment/podinfo
